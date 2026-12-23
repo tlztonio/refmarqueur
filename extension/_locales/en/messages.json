@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "Your bookmarks as a gallery: images, tags, search and area recordings."
+  },
+  "add": {
+    "message": "Add this site"
+  },
+  "open": {
+    "message": "Open the gallery"
+  }
+}

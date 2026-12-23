@@ -1,11 +1,12 @@
 {
   "manifest_version": 2,
-  "name": "Bookmarks",
-  "version": "1.7.0",
-  "description": "Ajoute, tague et retrouve tes bookmarks.",
+  "name": "Refmarqueur",
+  "version": "1.8.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
   "browser_specific_settings": {
     "gecko": {
-      "id": "bookmarks@tlztonio",
+      "id": "refmarqueur@tlztonio",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
@@ -27,7 +28,7 @@
   },
   "browser_action": {
     "default_popup": "popup.html",
-    "default_title": "Ajouter ce site",
+    "default_title": "__MSG_add__",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png",
@@ -51,7 +52,7 @@
       "suggested_key": {
         "default": "Alt+Shift+G"
       },
-      "description": "Ouvrir la galerie"
+      "description": "__MSG_open__"
     }
   }
 }

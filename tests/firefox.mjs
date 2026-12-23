@@ -7,7 +7,7 @@ const srv=http.createServer((q,r)=>{if(/png|ico$/.test(q.url)){r.setHeader('cont
   r.end(`<title>Page ${q.url}</title><link rel="icon" href="/i.png">${q.url.includes('sans')?'':'<meta property="og:image" content="/og.png">'}<body style="background:linear-gradient(red,blue);height:100vh"><h1>Test ${q.url}</h1>`)});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));const site='http://127.0.0.1:'+srv.address().port;
 let bad=0;const ok=(n,c,x='')=>{console.log(c?'OK  ':'RATÉ',n,x);if(!c)bad++};
-const f=await firefox({ext:'dist/firefox',id:'bookmarks@tlztonio'}),{js,vers,ouvre,base}=f,chrome_=(x,a)=>js(x,a,'chrome');
+const f=await firefox({ext:'dist/firefox',id:'refmarqueur@tlztonio',prefs:{'intl.locale.requested':'fr'}}),{js,vers,ouvre,base}=f,chrome_=(x,a)=>js(x,a,'chrome');
 const until=async(g,ms=8000)=>{const e=Date.now()+ms;while(Date.now()<e){const r=await g().catch(()=>0);if(r)return r;await wait(100)}};
 const PRET=`document.body?.dataset.pret==='1'`,shot=n=>OUT?f.photo(path.join(OUT,n)):0;
 // dans la page d'extension : JSON aller-retour pour sortir les objets
@@ -30,7 +30,7 @@ try{
   const re=await ev(`return await browser.runtime.sendMessage({do:'refaire',u:'${site}/deux'})`);ok("refaire l'image",re?.og&&re?.cap,JSON.stringify(re));
 
   // fenêtre d'ajout par la vraie icône
-  const popup=async h=>{await vers(h);await wait(300);await chrome_(`const x=WebExtensionPolicy.getByID('bookmarks@tlztonio').extension;const{browserActionFor}=ChromeUtils.importESModule? {}:{};const w=Services.wm.getMostRecentWindow('navigator:browser');const id=x.id.replace(/[^a-z0-9_-]/gi,'_')+'-BAP';for(const b of w.document.querySelectorAll('[data-extensionid]'))if(b.dataset.extensionid===x.id){}
+  const popup=async h=>{await vers(h);await wait(300);await chrome_(`const x=WebExtensionPolicy.getByID('refmarqueur@tlztonio').extension;const{browserActionFor}=ChromeUtils.importESModule? {}:{};const w=Services.wm.getMostRecentWindow('navigator:browser');const id=x.id.replace(/[^a-z0-9_-]/gi,'_')+'-BAP';for(const b of w.document.querySelectorAll('[data-extensionid]'))if(b.dataset.extensionid===x.id){}
       const{ExtensionParent}=ChromeUtils.importESModule('resource://gre/modules/ExtensionParent.sys.mjs');await ExtensionParent.apiManager.global.browserActionFor(x).openPopup(w,true)`)};
   // la fenêtre d'ajout vit hors des onglets : on lui parle depuis le navigateur
   const dansPopup=x=>chrome_(`const w=Services.wm.getMostRecentWindow('navigator:browser'),b=[...w.document.querySelectorAll('browser')].concat([...w.document.querySelectorAll('panel,panelview')].flatMap(p=>[...p.querySelectorAll('browser')])).find(b=>b.currentURI?.spec.endsWith('/popup.html'));if(!b)throw Error('popup fermée');
@@ -65,7 +65,18 @@ try{
   ok('propose les liens absents',(await ev(`return document.querySelector('dialog').innerText`)).startsWith('6 liens'));await shot('9-absents.png');await ev(`document.querySelector('dialog .main').click()`);await wait(1800);
   const b=await ev(`const{B}=await(await import('./lib.js')).readTree();return{p:B.map(x=>x.path.slice(1).join('/')+'>'+x.t).sort(),tg:[...document.querySelectorAll('#cartes .tg .chip')].length,im:[...document.querySelectorAll('img.v')].filter(i=>i.naturalWidth).length}`);ok('dossiers, tags et images revenus',b.p.length===7&&b.p.includes('refs/a & b>Vieux format')&&b.tg>=3&&b.im>=3,JSON.stringify(b));
   await ev(`document.getElementById('vue').click()`);await wait(700);await shot('10-liste.png');
+
+  // anglais : le bouton des réglages, puis plus un mot de français à l'écran
+  await ev(`document.getElementById('reglages').click();[...document.querySelectorAll('dialog .chip')].find(b=>b.textContent==='English').click()`);await wait(600);await until(()=>ev(`return ${PRET}`));
+  const mots=/[éèêàçùœ]|\\b(les?|des|dans|une?|aucun|dossiers?|réglages|fermer|annuler|liens?|chercher|supprimer|modifier|vidéos?|titre)\\b/i.source;
+  const reste=q=>ev(`const r=new RegExp(${JSON.stringify(mots.replaceAll('\\\\','\\'))},'i'),o=[],w=n=>{for(const e of n.querySelectorAll('*')){if(e.closest('#cartes .ti,#cartes .do,.tg,#nav,option,.fil,.tags')||e.textContent==='Français')continue;for(const a of['aria-label','title','placeholder'])if(!e.closest('article')&&r.test(e.getAttribute(a)||''))o.push(a+': '+e.getAttribute(a));for(const c of e.childNodes)if(c.nodeType===3&&r.test(c.nodeValue))o.push(c.nodeValue)}};w(document.body);return o`);
+  await ev(`document.getElementById('plus').click();document.getElementById('cote').click();document.getElementById('choisir').click()`);await wait(300);let r1=await reste();await shot('11-anglais.png');
+  await ev(`document.getElementById('choisir').click();document.getElementById('aide').click()`);r1=r1.concat(await reste());await ev(`document.querySelector('dialog').close();document.getElementById('reglages').click()`);await wait(500);r1=r1.concat(await reste());await shot('12-settings.png');
+  await ev(`document.querySelector('dialog').close();document.querySelectorAll('.ac button')[1].click()`);await wait(600);r1=r1.concat(await reste());await ev(`document.querySelector('dialog').close()`);
+  ok('galerie en anglais, sans reste de français',!r1.length&&await ev(`return document.documentElement.lang==='en'&&document.getElementById('cote').textContent==='Folders'`),[...new Set(r1)].join(' | '));
+  const p3=await ouvre(site+'/page-b');await popup(p3);await until(()=>dansPopup(`return ${PRET}`));const pt=await dansPopup(`return document.body.innerText`);ok("fenêtre d'ajout en anglais",/Gallery[\s\S]*Record an area[\s\S]*Title[\s\S]*Folder/.test(pt)&&!/Ajouter|Titre|Dossier/.test(pt),pt.replace(/\s+/g,' ').slice(0,120));await vers(g);
 }catch(e){console.log('EXCEPTION',e.stack);bad++}
-const err=await chrome_(`return Services.console.getMessageArray().filter(m=>m instanceof Ci.nsIScriptError&&/moz-extension|bookmarks@tlztonio/.test(m.sourceName+m.errorMessage)).map(m=>[m.flags&1?'avert.':'ERREUR',m.errorMessage.slice(0,200),m.sourceName.split('/').pop()+':'+m.lineNumber].join(' '))`).catch(e=>[e.message]);
-console.log('console :',[...new Set(err)]);if(err.some(e=>e.startsWith('ERREUR')))bad++;
+const err=await chrome_(`return Services.console.getMessageArray().filter(m=>m instanceof Ci.nsIScriptError&&/moz-extension|refmarqueur@tlztonio/.test(m.sourceName+m.errorMessage)).map(m=>[m.flags&1?'avert.':'ERREUR',m.errorMessage.slice(0,200),m.sourceName.split('/').pop()+':'+m.lineNumber].join(' '))`).catch(e=>[e.message]);
+console.log('console :',[...new Set(err)]);// message interne de Firefox quand une page d'extension se recharge
+if(err.some(e=>e.startsWith('ERREUR')&&!e.includes('closed conduit')))bad++;
 console.log(bad?bad+' ÉCHEC(S)':'TOUT PASSE');await f.fin();srv.close();process.exit(bad?1:0);

@@ -10,4 +10,4 @@ fs.cpSync('extension','dist/firefox',{recursive:true,filter});
 // l'enregistreur de Chrome ne sert pas dans Firefox, qui a le sien
 for(const f of['offscreen.html','offscreen.js'])fs.rmSync('dist/firefox/'+f);
 fs.cpSync('firefox','dist/firefox',{recursive:true,filter});
-for(const[d,n]of[['chrome',`bookmarks-chrome-${v}.zip`],['firefox',`bookmarks-firefox-${v}.xpi`]]){execFileSync('zip',['-qrX','../'+n,'.'],{cwd:'dist/'+d});console.log('dist/'+n)}
+for(const[d,n]of[['chrome','refmarqueur-chrome.zip'],['firefox','refmarqueur-firefox.xpi']]){execFileSync('zip',['-qrX','../'+n,'.'],{cwd:'dist/'+d});console.log('dist/'+n,v)}

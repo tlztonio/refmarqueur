@@ -1,6 +1,6 @@
 // Filme une zone dans Firefox : une capture de l'onglet par image, recadrée, puis encodée en vidéo.
 // (MediaRecorder ne convient pas : Firefox cesse d'alimenter les canvas d'une page cachée.)
-import{putBlob}from'./lib.js';
+import{putBlob,T}from'./lib.js';
 import{webm}from'./webm.js';
 const IPS=30,wait=t=>new Promise(r=>setTimeout(r,t));
 let tab=null,rec=null;
@@ -21,8 +21,8 @@ globalThis.film={
     r.enc.configure({codec:'vp8',width:cv.width,height:cv.height,framerate:IPS,bitrate:Math.min(16e6,Math.max(4e6,cv.width*cv.height*8)),latencyMode:'realtime'});
     pousse(r,b);r.poster=await createImageBitmap(cv);rec=r;
     r.boucle=(async()=>{while(r.on){const t=performance.now();try{const f=await image();if(r.on)pousse(r,f);else f.close()}catch{await wait(100)}await wait(Math.max(0,1000/IPS-(performance.now()-t)))}})();return true},
-  async stop({url}){if(!rec)throw Error('aucun enregistrement en cours');const r=rec;rec=null;r.on=false;await r.boucle;pousse(r);const dur=(performance.now()-r.t0)/1000;
-    if(r.enc.state==='configured'){await r.enc.flush();r.enc.close()}if(r.err)throw r.err;if(!r.blocs.length)throw Error('vidéo vide');
+  async stop({url}){if(!rec)throw Error(T('aucun enregistrement en cours','no recording in progress'));const r=rec;rec=null;r.on=false;await r.boucle;pousse(r);const dur=(performance.now()-r.t0)/1000;
+    if(r.enc.state==='configured'){await r.enc.flush();r.enc.close()}if(r.err)throw r.err;if(!r.blocs.length)throw Error(T('vidéo vide','empty video'));
     const id=Date.now()+':'+url,k=Math.min(1,720/r.cv.width),c=new OffscreenCanvas(Math.round(r.cv.width*k),Math.round(r.cv.height*k));c.getContext('2d').drawImage(r.poster,0,0,c.width,c.height);
     const b=webm(r.blocs,{w:r.cv.width,h:r.cv.height,ms:dur*1000});await putBlob('vid:'+id,b);await putBlob('poster:'+id,await c.convertToBlob({type:'image/webp',quality:.85}));
     return{ref:'vid:'+id,poster:'poster:'+id,at:Date.now(),dur:Math.round(dur*10)/10,w:r.cv.width,h:r.cv.height,size:b.size}},

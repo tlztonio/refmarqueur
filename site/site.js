@@ -1,0 +1,16 @@
+import{oeil}from'./demo/anim.js';
+const $=i=>document.getElementById(i),H=document.documentElement;
+const eye=oeil($('oeil'));$('nom').onclick=()=>eye.cligne();
+// la langue choisit aussi celle de la galerie et du film
+const large=matchMedia('(min-width:800px)');let dl='';
+function langue(l){H.lang=l;$('mobile').href='demo/gallery.html?lang='+l;document.querySelector('.plafond a').href='demo/gallery.html?lang='+l;
+  if(large.matches&&dl!==l){dl=l;$('demo').src='demo/gallery.html?lang='+l}
+  const f=$('film');f.src=`ajout-${l}.mp4`;if(vu)f.play().catch(()=>{});
+  document.title=l==='fr'?'Refmarqueur — tes favoris, en images':'Refmarqueur — your bookmarks, as pictures'}
+let vu=false;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calme)$('film').controls=true;
+new IntersectionObserver(([e])=>{vu=e.isIntersecting&&!calme;vu?$('film').play().catch(()=>{}):$('film').pause()},{threshold:.3}).observe($('film'));
+langue(H.lang);large.addEventListener('change',()=>langue(H.lang));
+$('langue').onclick=()=>{const l=H.lang==='fr'?'en':'fr';localStorage.lang=l;langue(l)};
+// onglets d'installation
+const O=['prompt','chrome','firefox'];O.forEach((o,i)=>{const b=$('o-'+o);b.onclick=()=>O.forEach(x=>{const on=x===o;$('o-'+x).classList.toggle('on',on);$('o-'+x).setAttribute('aria-selected',on);$('o-'+x).tabIndex=on?0:-1;$('v-'+x).hidden=!on});b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=$('o-'+O[(i+d+3)%3]);n.click();n.focus()}}});
+let t;$('copier').onclick=async()=>{const s=$('copier').querySelector(`[lang=${H.lang}]`),avant=s.dataset.t??=s.textContent;try{await navigator.clipboard.writeText($('p-'+H.lang).textContent);s.textContent=H.lang==='fr'?'Copié ✓':'Copied ✓'}catch{getSelection().selectAllChildren($('p-'+H.lang));s.textContent=H.lang==='fr'?'Sélectionné : Cmd ou Ctrl + C':'Selected: Cmd or Ctrl + C'}clearTimeout(t);t=setTimeout(()=>s.textContent=avant,2500)};

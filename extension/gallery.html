@@ -1,16 +1,16 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Bookmarks</title><link rel="icon" href="icons/32.png?2"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="gallery.css">
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Refmarqueur</title><link rel="icon" href="icons/32.png?2"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="gallery.css">
 <body class="accueil intro">
 <header id="haut">
-<button id="cote" class="b nom" style="--i:0" aria-expanded="false" aria-controls="panneau">Dossiers</button>
-<button id="vue" class="b nom" style="--i:1">Liste</button>
-<label id="rech" class="b" style="--i:2"><input id="q" type="text" placeholder="Chercher" aria-label="Rechercher un titre, un site, un tag ou un dossier" autocomplete="off" spellcheck="false"><button id="vider" type="button" class="chip" hidden>Effacer</button><button id="oeil" type="button" class="oeil" aria-label="Rechercher"><span><i></i></span></button></label>
+<button id="cote" class="b nom" style="--i:0" aria-expanded="false" aria-controls="panneau" data-en="Folders">Dossiers</button>
+<button id="vue" class="b nom" style="--i:1" data-en="List">Liste</button>
+<label id="rech" class="b" style="--i:2"><input id="q" type="text" placeholder="Chercher" data-en-placeholder="Search" aria-label="Rechercher un titre, un site, un tag ou un dossier" data-en-aria-label="Search a title, a site, a tag or a folder" autocomplete="off" spellcheck="false"><button id="vider" type="button" class="chip" hidden data-en="Clear">Effacer</button><button id="oeil" type="button" class="oeil" aria-label="Rechercher"><span><i></i></span></button></label>
 <div id="filtres"></div>
-<button id="aide" class="b nom" style="--i:6">Aide</button>
+<button id="aide" class="b nom" style="--i:6" data-en="Help">Aide</button>
 </header>
-<aside id="panneau" inert><nav id="nav" aria-label="Dossiers"></nav><button id="reglages">Réglages</button></aside>
+<aside id="panneau" inert><nav id="nav" aria-label="Dossiers" data-en-aria-label="Folders"></nav><button id="reglages" data-en="Settings">Réglages</button></aside>
 <main id="liste">
-<section id="avis" class="row" hidden><span class="grow">Ton nouveau tri n'est pas encore appliqué.</span><button id="tard">Plus tard</button><button class="main" id="voir">Voir ce qui change</button></section>
-<div id="tete"><h1 id="nom"></h1><span id="actions" class="chips"></span><div id="droite"><div id="options"><div class="chips"><button id="choisir" type="button" class="chip" aria-pressed="false">Sélectionner</button></div><div id="reste" class="chips fl"></div><div id="mode" class="chips" role="group" aria-label="Images affichées"></div></div><button id="plus" type="button" class="chip" aria-label="Plus d'options" aria-expanded="false" aria-controls="options"></button></div></div>
+<section id="avis" class="row" hidden><span class="grow" data-en="Your new sorting is not applied yet.">Ton nouveau tri n'est pas encore appliqué.</span><button id="tard" data-en="Later">Plus tard</button><button class="main" id="voir" data-en="See what changes">Voir ce qui change</button></section>
+<div id="tete"><h1 id="nom"></h1><span id="actions" class="chips"></span><div id="droite"><div id="options"><div class="chips"><button id="choisir" type="button" class="chip" aria-pressed="false" data-en="Select">Sélectionner</button></div><div id="reste" class="chips fl"></div><div id="mode" class="chips" role="group" aria-label="Images affichées" data-en-aria-label="Images shown"></div></div><button id="plus" type="button" class="chip" aria-label="Plus d'options" aria-expanded="false" aria-controls="options"></button></div></div>
 <div id="cartes"></div></main>
 <div id="fantomes" aria-hidden="true"></div>
 <div id="barre" hidden></div>

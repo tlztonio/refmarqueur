@@ -1,6 +1,12 @@
 // Firefox : même code, avec ses propres noms (promesses sur « browser », bouton « browserAction »)
 export const FF=typeof browser!=='undefined'&&!!browser.runtime?.getBrowserInfo;
 if(FF)globalThis.chrome={__proto__:browser,action:browser.browserAction};
+// Deux langues : T('français','anglais'). Celle du navigateur, sauf choix dans les Réglages
+export let langue=/^fr/i.test(chrome.i18n?.getUILanguage?.()||'')?'fr':'en';
+export const T=(fr,en)=>langue==='fr'?fr:en;
+export async function parle(){const{lang}=await L.get('lang');if(lang)langue=lang;if(!globalThis.document)return;const d=document.documentElement;d.lang=langue;
+  if(langue==='en')for(const e of document.querySelectorAll('[data-en],[data-en-aria-label],[data-en-placeholder]'))for(const[k,v]of Object.entries({...e.dataset}))if(k==='en')e.textContent=v;else if(k.startsWith('en'))e.setAttribute(k.slice(2).replace(/[A-Z]/g,(c,i)=>(i?'-':'')+c.toLowerCase()),v);
+  d.classList.add('parle')}
 export const norm=u=>{try{return new URL(u).href}catch{return u}};
 export const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 export const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')||u}catch{return u}};
@@ -14,7 +20,7 @@ export const conf=async()=>({tags:[],combos:[],view:'grid',img:'auto',...await L
 export async function seedOnce(){
   if((await L.get('seeded')).seeded)return;
   const s=await seed(),all=await L.get(null),o={seeded:1,tri:s.items.length>0};
-  if(!all.tags)o.tags=s.tags;
+  if(!all.tags)o.tags=T(s.tags,s.tags_en||s.tags);
   s.items.forEach(b=>{const k='m:'+norm(b.u);if(!all[k])o[k]={g:b.g,...(b.og?{og:'seed/og/'+b.n+'.webp'}:{}),...(b.cap?{cap:'seed/cap/'+b.n+'.webp'}:{}),...(b.pref?{pref:b.pref}:{})}});
   await L.set(o);
 }
@@ -29,7 +35,7 @@ export const delBlob=k=>tx('readwrite',s=>s.delete(k));
 const urls=new Map();
 export async function imgSrc(ref){if(!ref)return'';if(!urls.has(ref)){const b=await getBlob(ref).catch(()=>0);urls.set(ref,b?URL.createObjectURL(b):ref.startsWith('seed/')?ref:'')}return urls.get(ref)}
 export async function thumb(blob){
-  const b=await createImageBitmap(blob);if(b.width<120||b.height<60)throw Error('image trop petite');
+  const b=await createImageBitmap(blob);if(b.width<120||b.height<60)throw Error(T('image trop petite','image too small'));
   const w=Math.min(1116,b.width),h=Math.min(2232,Math.round(b.height*w/b.width)),c=new OffscreenCanvas(w,h);
   c.getContext('2d').drawImage(b,0,0,w,w*b.height/b.width);b.close();return c.convertToBlob({type:'image/webp',quality:.82})}
 export async function saveImg(u,kind,blob){const ref=kind+':'+Date.now()+':'+norm(u);await putBlob(ref,blob);return{[kind]:ref}}
@@ -67,7 +73,7 @@ export async function readTree(){
 export function folderSelect(sel,F,value){sel.replaceChildren(...F.map(f=>{const o=el('option','','\u00a0\u00a0'.repeat(f.depth)+f.n);o.value=f.id;return o}));if(value&&F.some(f=>f.id===value))sel.value=value}
 export function tagPicker(box,groups,state,toggle,{add}={}){
   box.replaceChildren(...groups.map(([n,ts],gi)=>{const d=el('div','chips');d.append(el('b','',n));ts.forEach(t=>{const s=state(t),e=el('button','chip '+(s===1?'on':s?'some':''),t);e.type='button';e.setAttribute('aria-pressed',s===1?'true':s?'mixed':'false');e.onclick=()=>toggle(t,s!==1,gi);d.append(e)});
-    if(add){const p=el('button','chip','+');p.type='button';p.title='Nouveau tag';p.setAttribute('aria-label','Nouveau tag dans '+n);p.onclick=()=>{const i=el('input');i.placeholder='nom du tag';i.style.width='110px';i.setAttribute('aria-label','Nom du nouveau tag');const end=ok=>{const v=i.value.trim().replace(/[#|]/g,'').replace(/\s+/g,'-');i.onblur=null;ok&&v?add(gi,v):i.replaceWith(p)};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();end(1)}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(0)}};i.onblur=()=>end(1);p.replaceWith(i);i.focus()};d.append(p)}
+    if(add){const p=el('button','chip','+');p.type='button';p.title=T('Nouveau tag','New tag');p.setAttribute('aria-label',T('Nouveau tag dans ','New tag in ')+n);p.onclick=()=>{const i=el('input');i.placeholder=T('nom du tag','tag name');i.style.width='110px';i.setAttribute('aria-label',T('Nom du nouveau tag','Name of the new tag'));const end=ok=>{const v=i.value.trim().replace(/[#|]/g,'').replace(/\s+/g,'-');i.onblur=null;ok&&v?add(gi,v):i.replaceWith(p)};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();end(1)}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(0)}};i.onblur=()=>end(1);p.replaceWith(i);i.focus()};d.append(p)}
     return d}))}
 // Tous les tags se cumulent, dans tous les groupes
 export const setTag=(g,t,on,gi,groups)=>{const o=groups.flatMap(x=>x[1]),r=g.filter(x=>x!==t);if(on)r.push(t);return r.sort((a,b)=>o.indexOf(a)-o.indexOf(b))};
@@ -100,7 +106,7 @@ export const applyPlan=pl=>busy(async()=>{
   for(const[f,ls]of per){const now=(await bm.getChildren(f)).filter(c=>c.url).map(c=>c.id),want=ls.map(l=>l.from?.id);
     const ok=want.every(Boolean)&&now.filter(i=>want.includes(i)).join()===want.join();
     for(const l of ls){if(!l.from)await mk({parentId:f,title:l.t,url:l.u});else{if(!ok)await bm.move(l.from.id,{parentId:f});if(l.from.t!==l.t||norm(l.from.u)!==norm(l.u))await bm.update(l.from.id,{title:l.t,url:l.u})}}}
-  if(pl.aside.length){const o=racine(pl.root,'other');const a=await mk({parentId:o.id,title:'Écartés du tri'});for(const b of pl.aside)await bm.move(b.id,{parentId:a.id})}
+  if(pl.aside.length){const o=racine(pl.root,'other');const a=await mk({parentId:o.id,title:T('Écartés du tri','Set aside')});for(const b of pl.aside)await bm.move(b.id,{parentId:a.id})}
   // retire seulement les anciens dossiers que ce rangement vient de vider
   const keep=new Set(ids.values()),had=new Set();pl.B.forEach(b=>{let f=pl.F.find(x=>x.id===b.p);while(f){had.add(f.id);f=pl.F.find(x=>x.id===f.p)}});
   for(const f of [...pl.F].reverse())if(!f.root&&had.has(f.id)&&!keep.has(f.id)&&!(await bm.getChildren(f.id)).length)await bm.remove(f.id);

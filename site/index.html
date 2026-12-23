@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refmarqueur — your bookmarks, as pictures</title>
+<meta name="description" content="Refmarqueur turns your browser bookmarks into a visual gallery, with tags, search and area recordings. Free, for Chrome and Firefox.">
+<meta property="og:title" content="Refmarqueur"><meta property="og:description" content="Your bookmarks, as pictures. For Chrome and Firefox."><meta property="og:type" content="website"><meta property="og:image" content="https://refmarqueur.residenceprincipale.net/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="demo/icons/32.png"><link rel="stylesheet" href="demo/theme.css"><link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('parle');document.documentElement.lang=localStorage.lang||(/^fr/i.test(navigator.language)?'fr':'en')</script>
+<body>
+<header>
+<a class="b" id="git" href="https://github.com/tlztonio/refmarqueur">GitHub</a>
+<button class="b" id="langue" type="button"><span lang="en">Français</span><span lang="fr">English</span></button>
+<div class="b" id="nom"><span class="oeil" id="oeil"><span><i></i></span></span><h1>Refmarqueur</h1></div>
+<a class="b" id="aller" href="#installer"><span lang="en">Install</span><span lang="fr">Installer</span></a>
+</header>
+<main>
+<p class="gros"><span lang="en">Your bookmarks, as&nbsp;pictures.</span><span lang="fr">Tes favoris, en&nbsp;images.</span></p>
+<p class="petit"><span lang="en">A browser extension that turns the bookmarks you already have into a gallery you can search, tag and sort. Free, for Chrome and Firefox.</span><span lang="fr">Une extension qui transforme les favoris que tu as déjà en galerie, à fouiller, taguer et ranger. Gratuite, pour Chrome et Firefox.</span></p>
+
+<section id="essai"><p class="plafond"><span lang="en">Try it. This is the real thing, with made-up bookmarks.</span><span lang="fr">Essaie. C'est la vraie, avec des favoris inventés.</span><a href="demo/gallery.html" target="_blank"><span lang="en">Full page</span><span lang="fr">Plein écran</span></a></p>
+<iframe id="demo" title="Refmarqueur"></iframe>
+<a id="mobile" href="demo/gallery.html"><img src="galerie.webp" width="1800" height="985" alt=""></a></section>
+
+<section id="ajout"><p class="plafond"><span lang="en">One click to keep a site. A frame to record what moves.</span><span lang="fr">Un clic pour garder un site. Un cadre pour filmer ce qui bouge.</span></p>
+<video id="film" muted loop playsinline preload="metadata" width="1440" height="810"></video></section>
+
+<section id="faits">
+<div><h2><span lang="en">Your own bookmarks</span><span lang="fr">Tes propres favoris</span></h2><p><span lang="en">Links and folders stay in your browser's bookmarks. Uninstall it and they are still there; only the tags and images go.</span><span lang="fr">Liens et dossiers restent dans les favoris du navigateur. Si tu désinstalles, ils sont toujours là ; seuls les tags et les images partent.</span></p></div>
+<div><h2><span lang="en">No account</span><span lang="fr">Sans compte</span></h2><p><span lang="en">No server either. It only visits the sites you save, to fetch their image.</span><span lang="fr">Ni serveur. L'extension va seulement chercher l'image des sites que tu gardes, sur ces sites.</span></p></div>
+<div><h2><span lang="en">Tags that add up</span><span lang="fr">Des tags qui s'ajoutent</span></h2><p><span lang="en">web + studio + weird shows what has all three. Tag twenty links at once.</span><span lang="fr">web + studio + weird montre ce qui a les trois. Tu peux taguer vingt liens d'un coup.</span></p></div>
+<div><h2><span lang="en">One file to move</span><span lang="fr">Un fichier pour déménager</span></h2><p><span lang="en">Links, tags, images and videos export together. Open the file in another browser and carry on.</span><span lang="fr">Liens, tags, images et vidéos s'exportent ensemble. Ouvre le fichier dans un autre navigateur et continue.</span></p></div>
+</section>
+
+<section id="installer"><h2 class="gros"><span lang="en">Install</span><span lang="fr">Installer</span></h2>
+<div class="chips" role="tablist"><button class="chip on" role="tab" aria-selected="true" aria-controls="v-prompt" id="o-prompt"><span lang="en">With a prompt</span><span lang="fr">Avec un prompt</span></button><button class="chip" role="tab" aria-selected="false" aria-controls="v-chrome" id="o-chrome">Chrome, Brave, Edge, Arc…</button><button class="chip" role="tab" aria-selected="false" aria-controls="v-firefox" id="o-firefox">Firefox</button></div>
+<div id="v-prompt" role="tabpanel" aria-labelledby="o-prompt"><p><span lang="en">Paste this into Claude Code, Codex, Cursor or any agent that can use your computer.</span><span lang="fr">Colle ça dans Claude Code, Codex, Cursor ou un autre agent qui a accès à ton ordinateur.</span></p>
+<pre lang="en" id="p-en">Install the Refmarqueur browser extension for me: https://github.com/tlztonio/refmarqueur
+
+1. If you can't tell which browser I use, ask me.
+2. Download the latest release:
+   Chrome, Brave, Edge, Arc, Helium: https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-chrome.zip
+   Firefox 140 or later: https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-firefox.xpi
+3. For Chrome and its cousins, unzip it into a folder that will stay there: ~/Extensions/refmarqueur. If it already exists, replace the files inside: it's an update.
+4. Then walk me through the clicks you can't do yourself: chrome://extensions, Developer mode, Load unpacked, pick the folder (or ↻ for an update). For Firefox, follow the README.
+5. Don't change any other browser setting and don't touch my bookmarks.</pre>
+<pre lang="fr" id="p-fr">Installe-moi l'extension de navigateur Refmarqueur : https://github.com/tlztonio/refmarqueur
+
+1. Si tu ne sais pas quel navigateur j'utilise, demande-moi.
+2. Télécharge la dernière version :
+   Chrome, Brave, Edge, Arc, Helium : https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-chrome.zip
+   Firefox 140 ou plus récent : https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-firefox.xpi
+3. Pour Chrome et ses cousins, décompresse-la dans un dossier qui restera là : ~/Extensions/refmarqueur. S'il existe déjà, remplace les fichiers dedans : c'est une mise à jour.
+4. Guide-moi ensuite pour les clics que tu ne peux pas faire : chrome://extensions, mode développeur, « Charger l'extension non empaquetée », choisir le dossier (ou ↻ pour une mise à jour). Pour Firefox, suis le README.
+5. Ne change aucun autre réglage du navigateur et ne touche pas à mes favoris.</pre>
+<button id="copier" type="button"><span lang="en">Copy the prompt</span><span lang="fr">Copier le prompt</span></button></div>
+<div id="v-chrome" role="tabpanel" aria-labelledby="o-chrome" hidden><ol>
+<li><span lang="en"><a href="https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-chrome.zip">Download the extension</a> and unzip it into a folder you will keep.</span><span lang="fr"><a href="https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-chrome.zip">Télécharge l'extension</a> et décompresse-la dans un dossier que tu gardes.</span></li>
+<li><span lang="en">Open chrome://extensions and turn on Developer mode.</span><span lang="fr">Ouvre chrome://extensions et active le mode développeur.</span></li>
+<li><span lang="en">Click “Load unpacked” and pick that folder.</span><span lang="fr">Clique sur « Charger l'extension non empaquetée » et choisis ce dossier.</span></li></ol></div>
+<div id="v-firefox" role="tabpanel" aria-labelledby="o-firefox" hidden><ol>
+<li><span lang="en"><a href="https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-firefox.xpi">Download the extension</a> with a right click, “Save link as”.</span><span lang="fr"><a href="https://github.com/tlztonio/refmarqueur/releases/latest/download/refmarqueur-firefox.xpi">Télécharge l'extension</a> par clic droit, « Enregistrer la cible du lien ».</span></li>
+<li><span lang="en">Open about:debugging#/runtime/this-firefox, click “Load Temporary Add-on” and pick the file.</span><span lang="fr">Ouvre about:debugging#/runtime/this-firefox, clique sur « Charger un module complémentaire temporaire » et choisis le fichier.</span></li>
+<li><span lang="en">It isn't signed by Mozilla yet, so Firefox drops it when it closes. <a href="https://github.com/tlztonio/refmarqueur#firefox-140-or-later">How to keep it</a>.</span><span lang="fr">Elle n'est pas encore signée par Mozilla, donc Firefox l'oublie en se fermant. <a href="https://github.com/tlztonio/refmarqueur#firefox-140-ou-plus-récent">Comment la garder</a>.</span></li></ol></div>
+</section>
+</main>
+<script type="module" src="site.js"></script></body></html>

@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Bookmarks",
-  "version": "1.7.0",
-  "description": "Ajoute, tague et retrouve tes bookmarks.",
+  "name": "Refmarqueur",
+  "version": "1.8.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA48RzSb8079Lyn84QV3kDt11yI2+fntRTDXwSNiO9rMTBlfjKShlFSJdnI3MDd9ikn1PLbX2sNJkmeygdaxw8vkrdFi5ncrDlZbyOPb77bGnmBlkigL4yHjVxEqaN02FgPnov6HlAz2CUtxFbDgzEIRNRYIM6UbX7lV6pTc5ZuySDVBkGVSttfboTC7kWDzVmpPuShsLl4/3ukzYyz2DZ2rdBUyMB+9DjnQTVy22PB+8bFXUtzWX7nIdprhyQWIJozjvLQjbAW0r5NiM+Qs1+DykrZBzGe8fuFe5+VaMAZUmCS0GR9ELtI321MOKF0oxp55zqHz9plGzhCtmxYalJlwIDAQAB",
   "permissions": [
@@ -25,7 +26,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Ajouter ce site"
+    "default_title": "__MSG_add__"
   },
   "icons": {
     "16": "icons/16.png",
@@ -43,7 +44,7 @@
       "suggested_key": {
         "default": "Alt+Shift+G"
       },
-      "description": "Ouvrir la galerie"
+      "description": "__MSG_open__"
     }
   }
 }

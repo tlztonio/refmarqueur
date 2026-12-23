@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "Tes favoris en galerie : images, tags, recherche et vidéos de zone."
+  },
+  "add": {
+    "message": "Ajouter ce site"
+  },
+  "open": {
+    "message": "Ouvrir la galerie"
+  }
+}
