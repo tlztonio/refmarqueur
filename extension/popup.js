@@ -6,7 +6,7 @@ const wanted=+new URLSearchParams(location.search).get('tab');
 const tab=wanted?await chrome.tabs.get(wanted):(await chrome.tabs.query({active:true,currentWindow:true}))[0];
 const url=tab?.url||'';let img={},pick=null,touched=false,g=[],node=null;
 const eye=oeil($('oeil'));setTimeout(()=>eye.cligne(),500);
-const say=m=>{$('msg').textContent=m;$('msg').hidden=!m};
+const say=(m,fait=false)=>{$('msg').textContent=m;$('msg').classList.toggle('fait',fait);$('msg').hidden=!m};
 $('galerie').onclick=()=>chrome.tabs.create({url:'gallery.html'}).then(()=>window.close());
 
 const{film}=await chrome.storage.session.get('film');
@@ -23,7 +23,8 @@ const m=await meta(url);g=m.g;
 const def=F.find(f=>f.path.slice(-2).join('/')==='refs/tout')||racine(root,'bar');
 $('titre').value=node?node.title:tab?.title||url;
 folderSelect($('dossier'),F,node?.parentId||(F.some(f=>f.id===last)?last:def.id));
-if(node){$('etat').textContent=T('Déjà là ✓','Saved ✓');$('ok').textContent=T('Mettre à jour','Update');$('suppr').hidden=false}
+const deja=()=>{$('etat').textContent=T('Déjà vu','Saved');$('etat').classList.add('fait')};
+if(node){deja();$('ok').textContent=T('Mettre à jour','Update');$('suppr').hidden=false}
 const drawTags=()=>tagPicker($('tags'),groups,t=>g.includes(t)?1:0,(t,on,gi)=>{g=setTag(g,t,on,gi,groups);drawTags()},{add:async(gi,t)=>{groups=await addTag(gi,t);g=setTag(g,t,true,gi,groups);drawTags()}});
 drawTags();$('titre').focus();$('titre').select();
 
@@ -47,7 +48,7 @@ $('filmer').onclick=async()=>{$('filmer').disabled=true;say(T('Préparation…',
   const streamId=FF?null:await chrome.tabCapture.getMediaStreamId({targetTabId:tab.id}),r=await chrome.runtime.sendMessage({do:'film',streamId,tab:tab.id,url,w,h,draft});if(r?.e)throw Error(r.e);window.close()
 }catch(x){say(T('Impossible de filmer cette page : ',"This page can't be recorded: ")+x.message);$('filmer').disabled=false}};
 $('form').onsubmit=async e=>{e.preventDefault();$('ok').disabled=true;say(T('Enregistrement…','Saving…'));
-  try{node=await saveLink(url,await gather());say(T('Enregistré ✓','Saved ✓'));eye.cligne();$('etat').textContent=T('Déjà là ✓','Saved ✓');setTimeout(()=>window.close(),700)
+  try{node=await saveLink(url,await gather());say(T('Enregistré','Saved'),true);eye.cligne();deja();setTimeout(()=>window.close(),700)
   }catch(x){say(T("L'enregistrement a échoué : ","Couldn't save: ")+x.message);$('ok').disabled=false}};
 $('suppr').onclick=async()=>{if($('suppr').dataset.sur){await chrome.bookmarks.remove(node.id);say(T('Supprimé','Deleted'));setTimeout(()=>window.close(),600)}else{$('suppr').dataset.sur=1;$('suppr').textContent=T('Confirmer ?','Sure?')}};
 if(!url){$('ok').disabled=true;say(T('Cette page ne peut pas être enregistrée.',"This page can't be saved."))}
