@@ -11,6 +11,10 @@ let vu=false;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;i
 new IntersectionObserver(([e])=>{vu=e.isIntersecting&&!calme;vu?$('film').play().catch(()=>{}):$('film').pause()},{threshold:.3}).observe($('film'));
 langue(H.lang);large.addEventListener('change',()=>langue(H.lang));
 $('langue').onclick=()=>{const l=H.lang==='fr'?'en':'fr';localStorage.lang=l;langue(l)};
+// le dernier mot se retape au clavier : images, tags, vidéos, liens
+if(!calme)for(const m of document.querySelectorAll('.mot')){const L=m.dataset.mots.split(' '),dors=t=>new Promise(r=>setTimeout(r,t)),ecrit=s=>m.textContent=s;
+  (async()=>{for(let i=0;;){m.classList.add('attend');await dors(1900);m.classList.remove('attend');for(let n=L[i].length;n--;){ecrit(L[i].slice(0,n));await dors(45)}
+    i=(i+1)%L.length;await dors(220);for(let n=1;n<=L[i].length;n++){ecrit(L[i].slice(0,n));await dors(70+Math.random()*60)}}})()}
 // onglets d'installation
 const O=['prompt','chrome','firefox'];O.forEach((o,i)=>{const b=$('o-'+o);b.onclick=()=>O.forEach(x=>{const on=x===o;$('o-'+x).classList.toggle('on',on);$('o-'+x).setAttribute('aria-selected',on);$('o-'+x).tabIndex=on?0:-1;$('v-'+x).hidden=!on});b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=$('o-'+O[(i+d+3)%3]);n.click();n.focus()}}});
 let t;$('copier').onclick=async()=>{const s=$('copier').querySelector(`[lang=${H.lang}]`),avant=s.dataset.t??=s.textContent;try{await navigator.clipboard.writeText($('p-'+H.lang).textContent);s.textContent=H.lang==='fr'?'Copié ✓':'Copied ✓'}catch{getSelection().selectAllChildren($('p-'+H.lang));s.textContent=H.lang==='fr'?'Sélectionné : Cmd ou Ctrl + C':'Selected: Cmd or Ctrl + C'}clearTimeout(t);t=setTimeout(()=>s.textContent=avant,2500)};
