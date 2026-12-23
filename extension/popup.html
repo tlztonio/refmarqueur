@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Ajouter ce site</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="popup.css">
+<form id="form"><div id="tete"><button type="button" id="galerie">Galerie</button><div id="rose"><b id="etat">Ajouter</b><span class="oeil" id="oeil"><span><i></i></span></span></div></div>
+<div class="corps">
+<div id="apercu"><img id="img" alt="" hidden><span id="vide" class="muted">Recherche d'une image…</span></div>
+<div class="chips" id="choix"><button type="button" class="chip" id="bOg">Share image</button><button type="button" class="chip" id="bCap">Capture</button><button type="button" class="chip" id="bVid" hidden>Vidéo</button><button type="button" class="chip" id="filmer">● Filmer une zone</button></div>
+<label><span>Titre</span><input id="titre" autocomplete="off"></label>
+<label><span>Dossier</span><select id="dossier"></select></label>
+</div><div class="tags" id="tags"></div>
+<p id="msg" role="status" class="muted" hidden></p>
+<div class="row fin"><button class="main grow" id="ok">Ajouter</button><button type="button" class="danger" id="suppr" hidden>Supprimer</button></div></form>
+<script type="module" src="popup.js"></script></html>

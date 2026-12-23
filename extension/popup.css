@@ -1,0 +1,9 @@
+body{width:360px;overflow-x:hidden} form{display:grid} p{margin:0;padding:6px 8px;font-weight:700}
+#tete{display:grid;grid-template-columns:104px 1fr;align-items:start;height:78px} #galerie,#etat{font-size:24px;font-weight:700;letter-spacing:-.045em;line-height:1}
+#galerie{height:60px;background:var(--dossiers);display:flex;align-items:flex-end;padding:0 0 5px 6px} #galerie:hover{background:#000}
+#rose{height:78px;background:var(--chercher);color:var(--bg);position:relative;--ow:98px;--oh:65px} #etat{position:absolute;left:6px;bottom:6px} #oeil{position:absolute;right:7px;top:6px}
+#galerie,#rose{animation:tombe .4s var(--doux) backwards;overflow:hidden} #rose{animation-delay:.07s} @keyframes tombe{from{height:0;padding-bottom:0}}
+.corps{padding:8px;display:grid;gap:7px} #apercu{height:128px;background:var(--chip);overflow:hidden;display:grid;place-items:center;font-size:12px} #img{width:100%;height:128px;object-fit:cover;object-position:top}
+#filmer{background:var(--type)} #filmer:hover:not(:disabled){background:#000} .corps input,.corps select:not(:hover){background:var(--chip)} .corps input,.corps select{padding:7px 8px} label>span{margin-bottom:2px}
+.fin{position:sticky;bottom:0;gap:0!important} .fin button{height:44px;font-size:20px;letter-spacing:-.04em;text-align:left} #ok:hover:not(:disabled){background:var(--chip)} #suppr{background:var(--liste)} #arreter{display:block;width:100%;height:60px;background:#000;color:var(--bg);font-size:22px;letter-spacing:-.045em;text-align:left}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

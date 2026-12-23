@@ -1,0 +1,57 @@
+{
+  "manifest_version": 2,
+  "name": "Bookmarks",
+  "version": "1.7.0",
+  "description": "Ajoute, tague et retrouve tes bookmarks.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bookmarks@tlztonio",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "tabs",
+    "<all_urls>"
+  ],
+  "background": {
+    "page": "background.html"
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Ajouter ce site",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "_execute_browser_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      }
+    },
+    "galerie": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Ouvrir la galerie"
+    }
+  }
+}

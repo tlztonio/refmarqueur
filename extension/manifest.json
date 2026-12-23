@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmarks",
+  "version": "1.7.0",
+  "description": "Ajoute, tague et retrouve tes bookmarks.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA48RzSb8079Lyn84QV3kDt11yI2+fntRTDXwSNiO9rMTBlfjKShlFSJdnI3MDd9ikn1PLbX2sNJkmeygdaxw8vkrdFi5ncrDlZbyOPb77bGnmBlkigL4yHjVxEqaN02FgPnov6HlAz2CUtxFbDgzEIRNRYIM6UbX7lV6pTc5ZuySDVBkGVSttfboTC7kWDzVmpPuShsLl4/3ukzYyz2DZ2rdBUyMB+9DjnQTVy22PB+8bFXUtzWX7nIdprhyQWIJozjvLQjbAW0r5NiM+Qs1+DykrZBzGe8fuFe5+VaMAZUmCS0GR9ELtI321MOKF0oxp55zqHz9plGzhCtmxYalJlwIDAQAB",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "favicon",
+    "tabCapture",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ajouter ce site"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      }
+    },
+    "galerie": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Ouvrir la galerie"
+    }
+  }
+}

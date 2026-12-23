@@ -1,0 +1,50 @@
+/* Tout le style de marque est ici : couleurs, police, tailles. */
+:root{
+  color-scheme:light;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --bg:#f2f7f3; --ink:#000; --muted:#4a4a4a; --chip:#d9d9d9; --carte:var(--bg); /* --bg sert aussi de blanc partout */
+  --dossiers:#b8b8b8; --liste:#cbcbcb; --chercher:#000; --medium:#c4c4c4; --type:#aeaeae; --style:#989898; --aide:#cecece; --coche:#9c9c9c;
+  --titre:clamp(21px,1.736vw,38px); --serre:-.045em;
+  --vide:58vh;      /* espace libre à l'ouverture, avant les cartes */
+  --doux:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+/* texte sélectionné : noir, et inversé sur les blocs noirs */
+::selection{background:#000;color:var(--bg)} :is(#rech,#rose,#toast) ::selection{background:var(--bg);color:#000}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.3 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0}
+button{background:var(--bg);border:0;padding:7px 11px;font-weight:700;letter-spacing:-.02em;cursor:pointer}
+button:hover:not(:disabled){background:#000;color:var(--bg)} button:disabled{opacity:.35;cursor:default}
+button.main{background:#000;color:var(--bg)} button.main:hover:not(:disabled){background:var(--bg);color:#000}
+input:not([type=checkbox]),select,textarea{width:100%;background:var(--bg);border:0;padding:9px 10px;font-weight:700;letter-spacing:-.02em}
+:focus-visible{outline:3px solid #000;outline-offset:-3px}
+button.main:focus-visible,.chip.on:focus-visible{outline-color:var(--bg);outline-offset:-5px;outline-width:2px}
+label{display:block} label>span,.lab{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:2px;align-items:center;align-content:flex-start}
+.chips>b{font-size:12px;letter-spacing:-.02em;padding:0 8px 0 4px;min-width:62px}
+.chip{padding:0 5px;height:20px;line-height:20px;font-size:12px;font-weight:700;letter-spacing:-.02em;background:var(--chip);white-space:nowrap} .chip i{font-style:normal;font-weight:700;margin-left:4px}
+:where(.fil,.tags) .chip{background:var(--bg)}
+/* filtre sans résultat : barré */
+.chip:disabled{opacity:1;text-decoration:line-through;text-decoration-thickness:2px}
+.chip.on,.chip.on:hover:not(:disabled){background:#000;color:var(--bg)}
+.chip.some{box-shadow:inset 0 0 0 2px #000}
+.tags{display:grid} .tags>.chips{padding:4px} .tags>.chips input{height:20px;padding:0 5px;font-size:12px}
+.tags>.chips:nth-child(3n+1),.g0{background:var(--medium)} .tags>.chips:nth-child(3n+2),.g1{background:var(--type)} .tags>.chips:nth-child(3n),.g2{background:var(--style)}
+.muted{color:var(--muted)} .row{display:flex;gap:4px;align-items:center} .grow{flex:1;min-width:0}
+/* listes déroulantes et barres de défilement maison */
+select,::picker(select){appearance:base-select} select{display:flex;align-items:center;min-height:0;cursor:pointer} select::picker-icon{content:'';width:9px;height:9px;background:#000;transition:none} select:open::picker-icon{background:none;box-shadow:inset 0 0 0 2px #000}
+select:hover{background:#000;color:var(--bg)} select:hover::picker-icon{background:var(--bg)}
+::picker(select){border:0;border-radius:0;padding:0;background:var(--bg);color:#000;max-height:min(340px,60vh);scrollbar-color:#000 transparent;scrollbar-width:thin;font:700 14px/1.2 var(--font)} option{padding:4px 9px;min-height:0;letter-spacing:-.02em;border-radius:0;outline-offset:-3px} option::checkmark{display:none} option:is(:hover,:focus-visible){background:var(--chip);color:#000} option:checked{background:#000;color:var(--bg)}
+::-webkit-scrollbar{width:9px;height:9px} ::-webkit-scrollbar-thumb{background:#000} ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+/* l'œil */
+.oeil{position:relative;display:block;padding:0;background:none!important;width:var(--ow);height:var(--oh);flex:none}
+.oeil>span{position:absolute;left:0;right:0;top:50%;height:100%;translate:0 -50%;background:var(--bg);border-radius:50%;overflow:hidden}
+.oeil>span>i{position:absolute;left:50%;top:50%;width:calc(var(--oh)*.762);aspect-ratio:1;margin:calc(var(--oh)*-.381);border-radius:50%;background:#000;transform:translate(var(--px,0px),var(--py,0px));}
+.oeil:focus-visible{outline-color:var(--bg);outline-offset:2px}
+/* la croix, pour l'œil et le bouton plus */
+.oeil>span>i::before,#plus::before{content:'';position:absolute;clip-path:polygon(25% 0,50% 25%,75% 0,100% 25%,75% 50%,100% 75%,75% 100%,50% 75%,25% 100%,0 75%,25% 50%,0 25%)}
+.oeil>span>i::before{inset:14.6%;background:var(--coche);scale:0;transition:scale .25s var(--doux)} .oeil.efface:is(:hover,:focus-visible)>span>i::before{scale:1}
+/* Firefox : pas encore de liste déroulante ni de barre de défilement à dessiner soi-même, on s'en approche */
+@supports not (appearance:base-select){select{appearance:none;padding-right:26px;background-image:linear-gradient(#000,#000)!important;background-repeat:no-repeat!important;background-position:right 9px center!important;background-size:9px 9px!important} select:hover{background-image:linear-gradient(var(--bg),var(--bg))!important} option,option:is(:hover,:checked){background:var(--bg);color:#000}}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#000 transparent}}
