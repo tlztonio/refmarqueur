@@ -8,8 +8,6 @@ Refmarqueur shows your browser's bookmarks as images and videos, with tags to fi
 
 **Why?** I keep all my refs in my bookmarks, but I never see what they look like before I click. And sorting them is a pain.
 
----
-
 ## What it does
 
 - Gallery or list of all your bookmarks, with each site's share image or a capture
@@ -17,8 +15,6 @@ Refmarqueur shows your browser's bookmarks as images and videos, with tags to fi
 - Works with your native bookmarks, and everything stays on your machine
 - Video of one area of the page, to keep an interaction; it plays when you hover the card
 - Export of everything (links, tags, images, videos) in a single file, if you need it
-
----
 
 ## Install with an AI
 
@@ -63,8 +59,6 @@ The file isn't signed by Mozilla, so Firefox removes it when you close it. To ke
 
 </details>
 
----
-
 ## Use
 
 Your bookmarks are already in the gallery when you open it. To fetch their images, go to `Folders → Settings → Find the missing images`.
@@ -97,8 +91,6 @@ Refmarqueur affiche les favoris de ton navigateur en images et vidéos, avec des
 
 **Pourquoi?** je garde toutes mes refs en favoris, mais je vois jamais à quoi ça ressemble avant de cliquer dessus. Et c'est chiant à trier.
 
----
-
 ## Ce que ça fait
 
 - Galerie ou liste de tous tes favoris, avec l'image de partage ou une capture de chaque site
@@ -106,8 +98,6 @@ Refmarqueur affiche les favoris de ton navigateur en images et vidéos, avec des
 - Fonctionne avec tes favoris natifs, et tout reste sur ta machine
 - Vidéo d'une zone de la page, pour garder une interaction ; elle se joue au survol de la carte
 - Export de tout (liens, tags, images, vidéos) dans un seul fichier, si besoin
-
----
 
 ## Installer avec une IA
 
@@ -151,8 +141,6 @@ Le fichier n'est pas signé par Mozilla, donc Firefox l'enlève quand tu le ferm
 - le faire signer avec ton compte sur [addons.mozilla.org](https://addons.mozilla.org/developers/) (distribution « On your own »).
 
 </details>
-
----
 
 ## Utiliser
 
