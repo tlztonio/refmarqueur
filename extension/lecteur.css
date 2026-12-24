@@ -1,0 +1,22 @@
+/* Le lecteur vidéo : des blocs qui montent du bas de l'image, comme la barre de sélection */
+.lecteur{position:relative;overflow:hidden;container-type:inline-size;background:#000;color:#000;outline-offset:-3px;--p:0}
+.lecteur video{display:block;width:100%;cursor:pointer}
+.commandes{--t:clamp(14px,2.3cqw,32px);position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;font-size:var(--t);pointer-events:none}
+.commandes>*{pointer-events:auto;flex:none;display:flex;align-items:flex-end;padding:0 .3em .22em;font-size:inherit;font-weight:700;letter-spacing:-.045em;line-height:1;height:var(--h);overflow:hidden;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums;touch-action:manipulation;transition:height .35s var(--doux),translate .45s var(--doux)}
+.commandes>:nth-child(2){transition-delay:0s,.03s} .commandes>:nth-child(3){transition-delay:0s,.06s} .commandes>:nth-child(4){transition-delay:0s,.09s}
+.lecteur.cache .commandes>*{translate:0 101%} .lecteur.cache.plein{cursor:none} .lecteur.cache.plein video{cursor:none}
+/* lire / pause : largeur fixe, pour que rien ne bouge quand le mot change */
+.commandes .lire,.commandes .lire:hover:not(:disabled){--h:2.8em;width:4.4em;background:#000;color:var(--bg)}
+/* l'avancée : le noir remplit le bloc, le temps s'inverse dessus */
+.commandes .temps{--h:2.1em;position:relative;flex:1;min-width:0;padding:0;background:var(--dossiers);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.temps>span{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 .3em .22em} .temps>span+span{background:#000;color:var(--bg);clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+.commandes .allure{--h:2.6em;width:3.1em;background:var(--liste)} .commandes .plein{--h:1.9em;background:var(--type)}
+.commandes>button:is(.allure,.plein):hover:not(:disabled){color:#000} .commandes .allure:hover:not(:disabled){background:var(--liste)} .commandes .plein:hover:not(:disabled){background:var(--type)}
+@media(hover:hover){.commandes .lire:hover:not(:disabled){--h:3.2em} .commandes .temps:is(:hover,.tire){--h:2.5em} .commandes .allure:hover{--h:3em!important} .commandes .plein:hover{--h:2.3em!important}}
+.commandes :focus-visible,.commandes>:focus-visible{outline:2px solid #000;outline-offset:-4px} .commandes .lire:focus-visible,.commandes .temps:focus-visible{outline-color:var(--bg)}
+/* quand les blocs sont cachés, il reste un filet */
+.filet{position:absolute;inset:auto 0 0;height:4px;background:#000;pointer-events:none} .filet::before{content:'';position:absolute;inset:0;background:var(--bg,#f2f7f3);transform-origin:0 0;transform:scaleX(var(--p,0))}
+.lecteur>.filet{opacity:0;transition:opacity .2s} .lecteur.cache>.filet{opacity:1}
+.lecteur.plein{width:100%;height:100%} .lecteur.plein video{width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;background:#000!important}
+/* petit écran */
+@container(max-width:420px){.commandes{--t:15px} .commandes .lire,.commandes .lire:hover:not(:disabled){width:3.9em} .commandes .allure{width:2.9em}}

@@ -1,14 +1,16 @@
-import{oeil}from'./demo/anim.js';
+import{oeil}from'./demo/anim.js';import{lecteur}from'./demo/lecteur.js';
 const $=i=>document.getElementById(i),H=document.documentElement;
 const eye=oeil($('oeil'));$('nom').onclick=()=>eye.cligne();
+const film=lecteur($('film'));
 // la langue choisit aussi celle de la galerie et du film
 const large=matchMedia('(min-width:800px)');let dl='';
 function langue(l){H.lang=l;$('mobile').href='demo/gallery.html?lang='+l;document.querySelector('.plafond a').href='demo/gallery.html?lang='+l;
   if(large.matches&&dl!==l){dl=l;$('demo').src='demo/gallery.html?lang='+l}
-  const f=$('film');f.src=`ajout-${l}.mp4`;if(vu)f.play().catch(()=>{});
+  const f=$('film');f.src=`ajout-${l}.mp4`;film.dit();if(vu&&!arret)f.play().catch(()=>{});
   document.title=l==='fr'?'Refmarqueur — tes favoris, en images':'Refmarqueur — your bookmarks, as pictures'}
-let vu=false;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calme)$('film').controls=true;
-new IntersectionObserver(([e])=>{vu=e.isIntersecting&&!calme;vu?$('film').play().catch(()=>{}):$('film').pause()},{threshold:.3}).observe($('film'));
+// il se lance quand on arrive dessus, sauf si on l'a mis en pause soi-même
+let vu=false,arret=false;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;$('film').addEventListener('pause',()=>{if(vu)arret=true});$('film').addEventListener('play',()=>arret=false);
+new IntersectionObserver(([e])=>{vu=e.isIntersecting&&!calme;vu?arret||$('film').play().catch(()=>{}):$('film').pause()},{threshold:.3}).observe($('film'));
 langue(H.lang);large.addEventListener('change',()=>langue(H.lang));
 $('langue').onclick=()=>{const l=H.lang==='fr'?'en':'fr';localStorage.lang=l;langue(l)};
 // le dernier mot se retape au clavier : images, tags, vidéos, liens
