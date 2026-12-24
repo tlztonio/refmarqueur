@@ -1,4 +1,4 @@
-# Refmarqueur
+# Refmarqueur 👁️‍🗨️
 
 Your bookmarks, as pictures. A browser extension that turns the bookmarks you already have into a gallery you can search, tag and sort. For Chrome (and Helium, Arc, Brave, Edge…) and Firefox, in English and French.
 
